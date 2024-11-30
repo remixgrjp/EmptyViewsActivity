@@ -2,6 +2,8 @@ package asia.remix.jellyfish;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -48,6 +50,28 @@ public class MainActivity extends AppCompatActivity{
 	}
 
 	@Override
+	public boolean onCreateOptionsMenu( Menu menu ){
+		getMenuInflater().inflate( R.menu.menu_main, menu );
+		return true;
+	}
+
+	@Override
+	public boolean onOptionsItemSelected( MenuItem item ){
+		Log.d( TAG, "onOptionsItemSelected()" );
+		switch( item.getItemId() ){
+		  case R.id.item1:
+			Log.d( TAG, "1 " + item.getItemId() );
+			return true;
+		  case R.id.item2:
+			Log.d( TAG, "2 " + item.getItemId() );
+			return true;
+		  default:
+			Log.d( TAG, "default" );
+			return super.onOptionsItemSelected( item );
+		}
+	}
+
+	@Override
 	protected void onCreate( Bundle savedInstanceState ){
 		super.onCreate( savedInstanceState );
 		EdgeToEdge.enable( this );
@@ -57,5 +81,6 @@ public class MainActivity extends AppCompatActivity{
 			v.setPadding( systemBars.left, systemBars.top, systemBars.right, systemBars.bottom );
 			return insets;
 		} );
+		setSupportActionBar( findViewById( R.id.toolbar ) );
 	}
 }
